@@ -38,12 +38,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-link { font-size: 14px; color: var(--profile-muted); position: relative; padding-block: 23px; }
 .section-link[aria-current] { color: var(--global-theme-color); }
 .section-link[aria-current]::after { content: ""; position: absolute; bottom: 15px; height: 2px; left: 0; right: 0; background: currentColor; }
-.theme-toggle { background: transparent; color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; cursor: pointer; }
-.theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { color: var(--global-theme-color); border-color: currentColor; }
-.theme-toggle span { display: flex; }
-.theme-icon-dark, html[data-theme="dark"] .theme-icon-light { display: none !important; }
-html[data-theme="dark"] .theme-icon-dark { display: flex !important; }
+.theme-control { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--profile-muted); white-space: nowrap; }
+.theme-control[hidden] { display: none; }
+.theme-control select { min-height: 34px; padding-inline: 8px; border: 1px solid var(--global-divider-color); border-radius: 5px; background: var(--profile-header); color: var(--global-text-color); font: inherit; cursor: pointer; }
+.theme-control select:hover { border-color: var(--global-theme-color); }
 .icon { flex-shrink: 0; }
 .skip-link { position: fixed; top: -100px; left: 20px; z-index: 30; background: var(--global-bg-color); padding: 10px 18px; border: 1px solid var(--global-theme-color); }
 .skip-link:focus { top: 10px; }
@@ -126,7 +124,7 @@ footer.sticky-bottom a { color: var(--profile-muted); text-decoration: underline
   .profile-nav { flex-wrap: wrap; gap: 0; padding-top: 14px; padding-bottom: 0; }
   .site-name { font-size: 16px; }
   .nav-actions { display: contents; }
-  .theme-toggle { margin-left: auto; width: 31px; height: 31px; }
+  .theme-control { margin-left: auto; }
   .section-nav { order: 3; width: 100%; justify-content: space-between; gap: 16px; padding-top: 5px; }
   .section-link { padding-block: 9px 12px; font-size: 12px; }
   .section-link[aria-current]::after { bottom: 7px; }

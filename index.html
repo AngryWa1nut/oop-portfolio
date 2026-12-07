@@ -59,18 +59,14 @@
         <a class="section-link" href="#experience">experience</a>
         <a class="section-link" href="#contact">contact</a>
       </div>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" hidden>
-        <span class="theme-icon-light"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
-
-</svg>
-</span>
-        <span class="theme-icon-dark"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-
-</svg>
-</span>
-      </button>
+      <label class="theme-control" hidden>
+        <span>Theme</span>
+        <select id="theme-mode">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
     </div>
   </nav>
 </header>
