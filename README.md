@@ -45,6 +45,18 @@ get effectiveTheme() {
 }
 ```
 
+#### 선택 모드와 적용 색상의 변화
+
+기기의 테마가 어둡게 설정된 상태에서 `System → Light → System` 순서로 선택하면 다음과 같이 동작한다.
+
+| 사용자 조작 | `ThemePreference`에 저장된 모드 | 화면에 적용되는 색상 |
+| --- | --- | --- |
+| 처음에 `System`으로 설정되어 있음 | `system` | `dark` |
+| `Light` 선택 | `light` | `light` |
+| 다시 `System` 선택 | `system` | `dark` |
+
+`System`은 기기 설정을 따르겠다는 사용자 선택이다. `ThemePreference`가 이 선택을 보관하고, `effectiveTheme`이 현재 기기 설정을 바탕으로 화면에 적용할 색상을 계산한다.
+
 [`mountTheme()`](theme.js#L80)는 선택 이벤트를 실제 기능에 연결한다. 예를 들어 사용자가 **Dark**를 고르면 `ThemeView`가 `dark`를 전달하고, `choose()`가 승인하면 저장한다. `render()`는 현재 모드와 계산된 색상을 `ThemeView`에 넘긴다. `sepia`처럼 허용되지 않은 값이면 `choose()`가 기존 모드를 유지해 저장이 건너뛰어지고 화면에는 기존 선택이 다시 표시된다.
 
 ```js
