@@ -16,6 +16,16 @@
 node --test theme.test.cjs
 ```
 
+## 변경한 파일
+
+| 파일 | 개선 전 | 개선 후 |
+| --- | --- | --- |
+| [index.html](index.html#L64) | 달·해 아이콘 버튼으로 두 색상 전환 | `#theme-mode`에서 **System**, **Light**, **Dark** 선택 |
+| [theme.js](theme.js#L4) | 초기 스크립트가 저장값을 읽고 첫 색상 적용 | `ThemePreference`, `ThemeStorage`, `ThemeView`를 `mountTheme()`에서 연결해 초기 적용과 이후 변경 처리 |
+| [profile.js](profile.js#L2) | 테마 버튼·시스템 변경 처리와 스크롤 내비게이션 처리 | 스크롤 내비게이션을 담당하고, 테마 이벤트 처리는 `theme.js`로 이동 |
+| [profile.css](profile.css#L41) | 원형 테마 버튼과 아이콘 스타일 | 선택 메뉴 스타일을 적용하고, 기존 테마 색상 변수 재사용 |
+| [theme.test.cjs](theme.test.cjs#L5) | 기준 커밋에 테스트 파일 없음 | 시스템 변경, 잘못된 요청, 저장소 접근 실패, 화면·저장값의 일치 검증 |
+
 ## 객체의 역할과 협력
 
 | 객체 | 관리하는 상태와 동작 |
@@ -24,7 +34,28 @@ node --test theme.test.cjs
 | `ThemeStorage` | 과제용 키에 선택한 모드를 읽고 쓴다. 브라우저 저장소 접근에 실패하면 현재 페이지에서 계속 테마를 조작할 수 있게 한다. |
 | `ThemeView` | 화면의 선택 이벤트를 전달하고, 적용 색상에 맞춰 HTML의 `data-theme`, 브라우저 테마 색상, 선택 목록을 갱신한다. |
 
-사용자가 **Dark**를 고르면 `ThemeView`가 선택값을 전달한다. `mountTheme()`는 `ThemePreference.choose()`에 변경을 요청한다. 승인된 모드는 `ThemeStorage`에 저장되고, `ThemeView`는 객체가 계산한 색상으로 화면을 갱신한다. 운영체제 테마가 바뀌면 같은 연결을 통해 `ThemePreference`에 시스템 값이 전달된다. 실제 색상은 **System**을 골랐을 때만 시스템 변경에 반응한다.
+### 실제 코드에서 보는 선택과 적용
+
+[`ThemePreference.effectiveTheme`](theme.js#L17)는 화면에 적용할 색상을 계산한다. 시스템이 어두운 상태에서 **Light**를 고르면 `light`를 반환한다. 다시 **System**을 고르면 현재 시스템 색상인 `dark`를 반환한다.
+
+```js
+get effectiveTheme() {
+  if (this.#mode !== "system") return this.#mode;
+  return this.#systemDark ? "dark" : "light";
+}
+```
+
+[`mountTheme()`](theme.js#L80)는 선택 이벤트를 실제 기능에 연결한다. 예를 들어 사용자가 **Dark**를 고르면 `ThemeView`가 `dark`를 전달하고, `choose()`가 승인하면 저장한다. `render()`는 현재 모드와 계산된 색상을 `ThemeView`에 넘긴다. `sepia`처럼 허용되지 않은 값이면 `choose()`가 기존 모드를 유지해 저장이 건너뛰어지고 화면에는 기존 선택이 다시 표시된다.
+
+```js
+const render = () => view.render(preference.mode, preference.effectiveTheme);
+
+// DOMContentLoaded 콜백 내부에서 선택 이벤트를 연결한다.
+view.connect(mode => {
+  if (preference.choose(mode)) storage.save(preference.mode);
+  render();
+});
+```
 
 ## 설계 결정과 한계
 
