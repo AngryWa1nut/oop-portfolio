@@ -17,9 +17,9 @@ SERC의 제목, 학회명, 설명은 **Selected research**의 HTML에 직접 들
 
 ### 바꾼 방식
 
-SERC와 학부연구생 항목을 `portfolio-data.js`로 옮기고, `index.html`에는 유형별로 빈 카드 틀을 두었다. 예를 들어 학부연구생의 기간은 `startMonth: "2026-04"`, `endMonth: null`로 적는다. 브라우저에서 카드를 만들 때 이 값을 `Apr 2026 — Present`로 바꿔 표시한다. 이렇게 하면 새 경험을 추가할 때도 기간을 같은 형식으로 보여줄 수 있다.
+같은 SERC 항목을 등록하는 과정을 보면 어디를 수정해야 하는지가 달라졌다. 기존에는 `index.html`에 제목과 설명을 포함한 카드 태그를 썼다. 지금은 `portfolio-data.js`에 `id: "serc"`, `type: "publication"`, 제목과 학회명 등을 적는다. 페이지를 열면 `loadPortfolio()`가 이 데이터를 읽어 `PortfolioCatalog.add()`에 넘긴다. 등록이 끝나면 `renderPortfolio()`가 `list("publication")`으로 연구 성과를 받아 `index.html`의 카드 틀에 제목과 설명을 채운다.
 
-[portfolio-data.js](portfolio-data.js)에 항목을 추가하고 `index.html`을 새로고침하면 된다. `publication`은 **Selected research**에, `experience`는 **Research experience**에 표시된다. 카드의 HTML은 [index.html](index.html)에 있는 템플릿을 사용한다.
+새 연구 성과를 올릴 때는 [portfolio-data.js](portfolio-data.js)에 한 건을 추가하고 `index.html`을 새로고침하면 된다. 연구 경험도 같은 방식으로 추가한다. 학부연구생 항목은 `startMonth: "2026-04"`, `endMonth: null`로 두었고, 화면에서는 `Apr 2026 — Present`로 표시된다.
 
 | 유형 | 입력할 내용 |
 | --- | --- |
@@ -40,7 +40,9 @@ if (this.#entries.has(id)) {
 this.#entries.set(id, entry);
 ```
 
-두 검사를 통과한 항목이 목록에 들어간다. 오타나 잘못된 기간이 있는 항목 하나 때문에 이미 등록한 카드까지 사라지는 일을 피하려고, 오류는 콘솔에 남기고 다음 항목을 읽도록 했다. 마지막으로 `renderPortfolio()`가 유형별 목록을 받아 화면에 넣는다. 이 방식에서는 연구 카드를 보려면 브라우저에서 JavaScript를 켜야 한다. 코드는 [portfolio.js](portfolio.js)에 있다.
+검증이 끝난 항목은 `PortfolioEntry`의 비공개 필드 `#data`에 보관한다. 등록할 때 활동 설명 배열도 복사하고, 데이터 객체와 복사한 배열에 `Object.freeze()`를 적용했다. 그래서 등록 뒤에 원래 배열을 수정하거나 화면 코드에서 활동 설명을 바꾸려 해도 검증된 값이 유지된다. `PortfolioCatalog`도 항목을 비공개 `Map`에 두고, `list()`로 요청받은 유형의 새 배열을 돌려준다. 이 배열에서 항목을 빼더라도 등록된 목록에는 영향이 없다.
+
+등록 오류는 콘솔에 이유를 남기고 다음 항목을 읽는다. 두 검사가 끝난 뒤에만 `Map`에 넣기 때문에, 같은 `serc` ID를 다시 등록하려 해도 기존 SERC 카드는 그대로 표시된다. 이 방식에서는 연구 카드를 보려면 브라우저에서 JavaScript를 켜야 한다. [portfolio.js](portfolio.js)
 
 ## 테마
 
@@ -66,6 +68,8 @@ updateTheme(theme);
 | `Light` 선택 | `light` | `light` |
 | 다시 `System` 선택 | `system` | `dark` |
 
+기기가 밝은 모드일 때 `Light`를 고른 뒤 기기를 다크 모드로 바꿔도 화면은 밝게 유지된다. 이때 `ThemePreference`는 바뀐 기기 설정을 기억해 둔다. 이후 메뉴에서 `System`을 고르면 그 시점의 기기 설정을 사용해 바로 어두워진다.
+
 ```js
 get effectiveTheme() {
   if (this.#mode !== "system") return this.#mode;
@@ -79,12 +83,13 @@ get effectiveTheme() {
 
 ## 확인한 내용
 
-| 확인한 방법 | 결과 |
+| 방법 | 확인한 동작 |
 | --- | --- |
-| 로컬 사본의 데이터 파일에 테스트용 연구 성과 한 건 추가 | Chrome에서 새 카드가 **Selected research**에 표시됐다. |
-| 기존 ID를 다시 쓰거나, 종료 월을 시작 월보다 앞서게 입력 | 해당 카드는 나오지 않았고 SERC와 학부연구생 카드는 계속 표시됐다. |
-| 진행 중인 경험과 같은 달에 시작하고 끝난 경험을 각각 등록 | 둘 다 등록된다. 진행 중인 경험의 종료 시점은 `Present`로 표시된다. |
-| **Dark**를 고르고 새로고침한 뒤 **System** 선택 | Chrome에서 **Dark** 선택이 복원됐고, **System**을 고르면 기기 설정에 맞춰 밝은 화면으로 돌아왔다. |
+| Chrome에서 데이터 파일에 테스트용 연구 성과를 추가한 사본 열기 | 새 카드가 **Selected research**에 표시됐다. |
+| Chrome에서 중복 ID와 거꾸로 된 기간을 담은 사본 열기 | 잘못된 두 카드는 나오지 않았고 SERC와 학부연구생 카드는 계속 표시됐다. |
+| Chrome에서 **Dark**를 고르고 새로고침한 뒤 **System** 선택 | **Dark** 선택이 복원됐고, **System**을 고르자 기기 설정에 맞춰 밝은 화면으로 돌아왔다. |
+| `portfolio.test.cjs` 실행 | 중복 ID가 기존 데이터를 덮어쓰지 않고 잘못된 기간은 목록에 들어가지 않았다. 시작 월과 종료 월이 같은 경험은 정상 등록됐다. |
+| `theme.test.cjs` 실행 | `Light`를 선택한 상태에서 기기 설정을 바꿔도 밝은 화면이 유지됐다. 저장소를 읽을 수 없을 때는 `null`을 돌려주고, 쓰기에 실패해도 예외를 밖으로 전달하지 않았다. |
 
 저장소를 내려받아 `index.html`을 열면 된다. 파일 URL에서 테마 저장이 제한되면 `python -m http.server 8000`으로 실행한 뒤 `http://localhost:8000/`에 접속한다. Node.js 20 이상에서 아래 명령으로 테스트를 실행할 수 있다. 콘텐츠 6개와 테마 4개가 모두 통과했다.
 
