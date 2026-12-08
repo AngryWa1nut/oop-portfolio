@@ -74,6 +74,7 @@ body > .container.mt-5 { margin-top: 0 !important; }
 .section-index { font-size: 10px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--global-theme-color); display: block; margin: 0 0 10px; font-weight: 600; }
 .section-heading h2 { font-size: 16px; font-weight: 500; margin: 0; line-height: 1.5; letter-spacing: -.25px; }
 .section-body { min-width: 0; }
+.portfolio-entries { display: grid; gap: 24px; }
 .section-body h3 { font-size: 16px; font-weight: 600; line-height: 1.5; margin: 0 0 8px; letter-spacing: -.2px; }
 .section-body p { font-size: 14px; line-height: 1.85; }
 .interests-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }

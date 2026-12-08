@@ -124,24 +124,33 @@ Portfolio</a>
   <section id="publications" class="profile-section" aria-labelledby="publications-heading">
     <div class="section-heading"><span class="section-index" aria-hidden="true">02</span><h2 id="publications-heading">Selected research</h2></div>
     <div class="section-body">
-      <article class="publication" aria-labelledby="serc-title">
-        <div class="publication-meta"><span class="venue">ICPR 2026</span><span class="acceptance">Accepted</span></div>
-        <h3 id="serc-title">SERC: LDPC-Inspired Semantic Error Correction</h3>
-        <p>Research on semantic error correction inspired by LDPC codes.</p>
-      </article>
+      <div id="portfolio-publication-list" class="portfolio-entries"></div>
+      <noscript><p>Enable JavaScript to view selected research.</p></noscript>
+      <template id="portfolio-publication-template">
+        <article class="publication">
+          <div class="publication-meta"><span class="venue"></span><span class="acceptance"></span></div>
+          <h3></h3>
+          <p></p>
+        </article>
+      </template>
     </div>
   </section>
 
   <section id="experience" class="profile-section" aria-labelledby="experience-heading">
     <div class="section-heading"><span class="section-index" aria-hidden="true">03</span><h2 id="experience-heading">Research experience</h2></div>
     <div class="section-body">
-      <div class="entry-heading"><h3>Undergraduate Researcher</h3><span class="entry-date">Apr 2026 — Present</span></div>
-      <p class="entry-organization">Wireless Information and Intelligence Lab</p>
-      <p class="entry-institution">Hankuk University of Foreign Studies</p>
-      <ul class="experience-details">
-        <li>Working under the supervision of <strong>Prof. Kyungrak Son</strong>.</li>
-        <li>Research experience includes developing educational resources on quantum theory and computational models.</li>
-      </ul>
+      <div id="portfolio-experience-list" class="portfolio-entries"></div>
+      <noscript><p>Enable JavaScript to view research experience.</p></noscript>
+      <template id="portfolio-experience-template">
+        <article>
+          <div class="entry-heading"><h3></h3><span class="entry-date"></span></div>
+          <p class="entry-organization"></p>
+          <p class="entry-institution"></p>
+          <ul class="experience-details">
+            <li class="entry-supervisor">Working under the supervision of <strong></strong>.</li>
+          </ul>
+        </article>
+      </template>
     </div>
   </section>
 
@@ -194,6 +203,8 @@ Portfolio</a>
   </footer>
 
     <!-- JavaScripts -->
+    <script defer src="./portfolio-data.js"></script>
+    <script defer src="./portfolio.js"></script>
     <script defer="" src="./profile.js"></script>
 
 </body></html>
